@@ -19,5 +19,8 @@ public class RegisterRequest {
     @Size(min = 6, message = "Şifre en az 6 karakter olmalıdır")
     private String password;
 
+    @NotBlank
+    private String role; // USER, SELLER, ADMIN
+
 
 }

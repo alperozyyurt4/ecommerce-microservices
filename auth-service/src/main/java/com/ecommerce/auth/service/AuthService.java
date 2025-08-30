@@ -30,11 +30,11 @@ public class AuthService {
 
     public AuthResponse register(RegisterRequest request){
 
-        Role selectedRole = Role.valueOf(request.getRole().toUpperCase());
+        Role role = Role.valueOf(request.getRole().toUpperCase());
         var user = User.builder()
                 .email(request.getEmail())
                 .password(passwordEncoder.encode(request.getPassword()))
-                .role(selectedRole)
+                .role(role)
                 .build();
 
         userRepository.save(user);
